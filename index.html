@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок фізики 7 клас — Густина сумішей, сплавів та тіл з порожнинами</title>
+    <style>
+        /* Базові змінні та науково-лабораторна палітра */
+        :root {
+            --bg-main: #f4f7fb;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --indigo: #4f46e5;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            --radius: 14px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            /* Заборона виділення тексту (антисписування) */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Дозволяємо виділення та ввід у полях */
+        input, select, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            font-family: inherit;
+        }
+
+        /* Шапка уроку */
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+        }
+
+        .badge-timer {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: #bfdbfe;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .badge-timer.urgent {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: #fecaca;
+            animation: pulse 1.2s infinite;
+        }
+
+        .badge-violations {
+            background: var(--warning-bg);
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .btn-icon {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: var(--primary-light);
+        }
+
+        /* Прогрес-бар етапів */
+        .progress-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8px 16px 12px;
+        }
+
+        .steps-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .step-pill {
+            text-align: center;
+            padding: 6px 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: 8px;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .step-pill.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .step-pill.done {
+            background: var(--success-bg);
+            color: #065f46;
+        }
+
+        /* Основний контейнер */
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        h1, h2, h3 {
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 1.65rem; }
+        h2 { font-size: 1.35rem; color: var(--primary-dark); }
+        h3 { font-size: 1.1rem; }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Екран авторизації */
+        .auth-box {
+            max-width: 520px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .btn-indigo {
+            background: var(--indigo);
+            color: #fff;
+        }
+        .btn-indigo:hover { background: #4338ca; }
+
+        .btn-outline {
+            background: #fff;
+            border: 2px solid var(--border);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background: var(--warning-bg);
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Інтерактивні картки теорії (Акордеон) */
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: #f8fafc;
+            border: none;
+            padding: 16px 18px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .accordion-body {
+            padding: 16px 18px;
+            display: none;
+            background: #fff;
+            border-top: 1px solid var(--border);
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        .formula-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        /* Блок відеорозбору */
+        .video-box {
+            background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 16px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        /* Задачі та варіанти відповідей */
+        .task-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .task-card.correct { border-color: var(--success); background: #f0fdf4; }
+        .task-card.wrong { border-color: var(--danger); background: #fef2f2; }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .task-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .task-layout {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .svg-wrap {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 500;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #991b1b;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .num-input {
+            width: 150px;
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--success-bg); color: #065f46; }
+        .feedback.err { background: var(--danger-bg); color: #991b1b; }
+        .feedback.info { background: var(--primary-light); color: #1e3a8a; }
+
+        .solution-box {
+            margin-top: 12px;
+            background: #f8fafc;
+            border: 1px dashed var(--primary);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .solution-box.show { display: block; }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        /* Модальні вікна */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 540px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: var(--bg-main);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Таблиця густин */
+        table.density-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+
+        table.density-table th, table.density-table td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        table.density-table th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        /* Фінальний звіт */
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--indigo));
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+        }
+
+        .score-circle .big { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+        .score-circle .small { font-size: 0.85rem; opacity: 0.9; }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-box .label { font-size: 0.8rem; color: var(--text-muted); }
+        .stat-box .val { font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+        .hidden { display: none !important; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Адаптивність для смартфонів */
+        @media (max-width: 640px) {
+            .task-layout {
+                grid-template-columns: 1fr;
+            }
+            .steps-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card {
+                padding: 16px;
+            }
+            h1 { font-size: 1.35rem; }
+        }
+
+        /* Стилі для друку сертифіката PDF */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .app-header, .no-print, .nav-footer {
+                display: none !important;
+            }
+            .card {
+                box-shadow: none;
+                border: 2px solid #1e293b;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка додатку (видима під час уроку) -->
+    <header class="app-header hidden" id="appHeader">
+        <div class="header-inner">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3"/>
+                    <path d="M7.5 14h9"/>
+                </svg>
+                <span>Фізика 7 клас • Густина</span>
+            </div>
+            <div class="header-controls">
+                <span class="badge badge-timer" id="timerBadge">⏱ 45:00</span>
+                <span class="badge" id="scoreBadge">Бали: 0.0 / 12</span>
+                <span class="badge badge-violations" id="violationBadge" title="Кількість виходів із вкладки">⚠️ Порушень: 0</span>
+                <button class="btn-icon" id="soundToggle" title="Увімкнути/вимкнути звук">🔊</button>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="steps-nav">
+                <div class="step-pill active" data-step="1" onclick="goToStage(1)">1. Теорія (1.5 б)</div>
+                <div class="step-pill" data-step="2" onclick="goToStage(2)">2. Тренажер (2 б)</div>
+                <div class="step-pill" data-step="3" onclick="goToStage(3)">3. Задачі (6 б)</div>
+                <div class="step-pill" data-step="4" onclick="goToStage(4)">4. Бліц-тест (2.5 б)</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ЕКРАН 0: АВТОРИЗАЦІЯ -->
+        <section id="authScreen" class="card auth-box">
+            <div style="margin-bottom: 14px;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="30" fill="#dbeafe"/>
+                    <path d="M24 14h16M27 14v13L16 47a3 3 0 0 0 2.6 4.5h26.8A3 3 0 0 0 48 47L37 27V14" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 38h22" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="29" cy="44" r="2.2" fill="#4f46e5"/>
+                    <circle cx="37" cy="42" r="1.8" fill="#2563eb"/>
+                </svg>
+            </div>
+            <h1>Розв’язування задач на густину сумішей, сплавів та тіл з порожнинами</h1>
+            <p class="subtitle">Інтерактивний онлайн-урок з фізики для 7 класу • Тривалість: 45 хвилин • Максимум: 12 балів</p>
+
+            <div class="form-group">
+                <label for="studentName">Прізвище та Ім'я учня:</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Наприклад: Коваленко Максим" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="studentClass">Клас:</label>
+                <input type="text" id="studentClass" class="form-control" placeholder="Наприклад: 7-А" autocomplete="off">
+            </div>
+
+            <div style="background:#fef3c7; border:1px solid #fde68a; border-radius:10px; padding:10px 14px; font-size:0.85rem; color:#92400e; text-align:left; margin-bottom:18px;">
+                <strong>Увага! Діє система контролю:</strong>
+                <ul style="margin-left:18px; margin-top:4px;">
+                    <li>Копіювання та выделення тексту вимкнено.</li>
+                    <li>Не перемикайте вкладки — система фіксує кожен вихід у звіті вчителя.</li>
+                    <li>Числові дані в задачах генеруються індивідуально.</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="startLesson()">🚀 Почати урок (45 хв)</button>
+        </section>
+
+        <!-- ЕТАП 1: ТЕОРІЯ ТА ВІДЕОПОЯСНЕННЯ -->
+        <section id="stage1" class="hidden">
+            <div class="card">
+                <h2>Етап 1. Теорія та відеопояснення</h2>
+                <p class="subtitle">Орієнтовний час: до 8 хв • Ознайомтеся з формулами та виконайте швидку перевірку (1.5 бала).</p>
+
+                <!-- Акордеони -->
+                <div class="accordion-item open">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>1. Густина сумішей та сплавів</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p>Середня густина суміші або сплаву визначається як відношення <strong>загальної маси</strong> до <strong>загального об'єму</strong>:</p>
+                        <div class="formula-box">ρ<sub>сум</sub> = (m<sub>1</sub> + m<sub>2</sub>) / (V<sub>1</sub> + V<sub>2</sub>)</div>
+                        <ul style="margin-left:20px; margin-top:8px;">
+                            <li>Якщо відомі <strong>маси та густини</strong> компонент, об'єми знаходимо за формулою: <code>V<sub>1</sub> = m<sub>1</sub>/ρ<sub>1</sub></code>, <code>V<sub>2</sub> = m<sub>2</sub>/ρ<sub>2</sub></code>.</li>
+                            <li>Якщо відомі <strong>об'єми та густини</strong>, маси знаходимо так: <code>m<sub>1</sub> = ρ<sub>1</sub>·V<sub>1</sub></code>, <code>m<sub>2</sub> = ρ<sub>2</sub>·V<sub>2</sub></code>.</li>
+                            <li><em>Особливий випадок (однакові об'єми V<sub>1</sub> = V<sub>2</sub>):</em> ρ<sub>сум</sub> = (ρ<sub>1</sub> + ρ<sub>2</sub>) / 2.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>2. Тіла з порожнинами (як знайти об'єм порожнини?)</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p>Якщо всередині металевого або іншого тіла є порожнина, то його зовнішній об'єм <code>V<sub>заг</sub></code> більший за об'єм суцільної речовини <code>V<sub>т</sub></code>:</p>
+                        <div class="formula-box">V<sub>т</sub> = m / ρ<sub>реч</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>пор</sub> = V<sub>заг</sub> − V<sub>т</sub></div>
+                        <p><strong>Ознака порожнини:</strong> якщо розрахована середня густина <code>ρ = m / V<sub>заг</sub></code> менша за табличну густину речовини <code>ρ<sub>реч</sub></code> — всередині є порожнина!</p>
+                    </div>
+                </div>
+
+                <!-- Відеорозбір -->
+                <div class="video-box">
+                    <div style="flex:1; min-width:220px;">
+                        <h3 style="margin-bottom:4px; color:#312e81;">🎬 Відеорозбір теми</h3>
+                        <p style="font-size:0.9rem; color:#334155;">Короткий алгоритм: 1) записуємо «Дано» в однакових одиницях (г/см³ або кг/м³); 2) знаходимо невідомі m або V; 3) застосовуємо основну формулу густини.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=7+%D0%BA%D0%BB%D0%B0%D1%81+%D1%84%D1%96%D0%B7%D0%B8%D0%BA%D0%B0+%D0%B3%D1%83%D1%81%D1%82%D0%B8%D0%BD%D0%B0+%D1%81%D1%83%D0%BC%D1%96%D1%88%D0%B5%D0%B9+%D1%81%D0%BF%D0%BB%D0%B0%D0%B2%D1%96%D0%B2+%D1%82%D0%B0+%D1%82%D1%96%D0%BB+%D0%B7+%D0%BF%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener" class="btn btn-indigo btn-sm">
+                        ▶ Відкрити відео на YouTube
+                    </a>
+                </div>
+
+                <!-- Міні-вправа -->
+                <h3 style="margin-top:20px;">⚡ Міні-вправа «Швидка перевірка формул» (3 × 0.5 б = 1.5 бала)</h3>
+                <div id="stage1QuizContainer"></div>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <button class="btn btn-primary" onclick="goToStage(2)">Далі: Тренажер →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕТАП 2: ІНТЕРАКТИВНИЙ ТРЕНАЖЕР -->
+        <section id="stage2" class="hidden">
+            <div class="card">
+                <h2>Етап 2. Інтерактивний тренажер «Алгоритм розв’язування»</h2>
+                <p class="subtitle">Орієнтовний час: до 10 хв • Покроково розв'яжіть 2 типові задачі (по 1 балу, всього 2 бали). Перша підказка до кожної задачі безкоштовна!</p>
+
+                <div id="stage2Container"></div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStage(1)">← Назад до теорії</button>
+                    <button class="btn btn-primary" onclick="goToStage(3)">Далі: Самостійні задачі →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕТАП 3: САМОСТІЙНА РОБОТА -->
+        <section id="stage3" class="hidden">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                    <h2 style="margin:0;">Етап 3. Самостійна робота: Різноманітні задачі</h2>
+                    <button class="btn btn-outline btn-sm" onclick="openDensityTable()">📋 Таблиця густин</button>
+                </div>
+                <p class="subtitle">Орієнтовний час: до 17 хв • 4 задачі по 1.5 бала (всього 6 балів). Вводьте числову відповідь (допуск ±0.05, кому автоматично замінює на крапку). На кожну задачу є 2 спроби.</p>
+
+                <div id="stage3Container"></div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStage(2)">← Назад до тренажера</button>
+                    <button class="btn btn-primary" onclick="goToStage(4)">Далі: Бліц-тест →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕТАП 4: ПІДСУМКОВИЙ БЛІЦ-ТЕСТ -->
+        <section id="stage4" class="hidden">
+            <div class="card">
+                <h2>Етап 4. Підсумковий бліц-тест</h2>
+                <p class="subtitle">Орієнтовний час: до 10 хв • 5 питань по 0.5 бала (всього 2.5 бала).</p>
+
+                <div id="stage4Container"></div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-outline" onclick="goToStage(3)">← Назад до задач</button>
+                    <button class="btn btn-success" onclick="finishLesson()">✅ Завершити урок та отримати звіт</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФІНАЛЬНИЙ ЕКРАН: ЗВІТ ДЛЯ ВЧИТЕЛЯ -->
+        <section id="reportScreen" class="hidden">
+            <div class="card">
+                <div style="text-align:center;">
+                    <h2>Звіт про проходження онлайн-уроку</h2>
+                    <p class="subtitle">Тема: «Розв’язування задач на густину сумішей, сплавів та тіл з порожнинами»</p>
+
+                    <div class="score-circle">
+                        <span class="big" id="finalGrade">0</span>
+                        <span class="small">з 12 балів</span>
+                    </div>
+                    <p id="finalRawPoints" style="font-weight:700; color:var(--primary-dark);"></p>
+                </div>
+
+                <div class="report-grid" id="reportStats"></div>
+
+                <h3 style="margin-top:20px;">📊 Аналіз виконання завдань</h3>
+                <div id="reportBreakdown" style="margin-top:10px; font-size:0.93rem;"></div>
+
+                <div class="nav-footer no-print" style="margin-top:24px; justify-content:center;">
+                    <button class="btn btn-primary" onclick="copyTeacherReport()">📋 Скопіювати звіт для вчителя</button>
+                    <button class="btn btn-outline" onclick="window.print()">🖨️ Зберегти / Роздрукувати (PDF)</button>
+                </div>
+                <p id="copyFeedback" class="no-print" style="text-align:center; color:var(--success); font-weight:600; margin-top:8px; min-height:20px;"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНЕ ВІКНО: ТАБЛИЦЯ ГУСТИН -->
+    <div class="modal-overlay" id="densityModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('densityModal')">×</button>
+            <h3>📋 Довідкова таблиця густин речовин</h3>
+            <table class="density-table">
+                <thead>
+                    <tr>
+                        <th>Речовина</th>
+                        <th>ρ, г/см³</th>
+                        <th>ρ, кг/м³</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Вода чиста</td><td>1.0</td><td>1000</td></tr>
+                    <tr><td>Спирт</td><td>0.8</td><td>800</td></tr>
+                    <tr><td>Гліцерин</td><td>1.26</td><td>1260</td></tr>
+                    <tr><td>Олія</td><td>0.9</td><td>900</td></tr>
+                    <tr><td>Алюміній</td><td>2.7</td><td>2700</td></tr>
+                    <tr><td>Залізо / Сталь</td><td>7.8</td><td>7800</td></tr>
+                    <tr><td>Мідь</td><td>8.9</td><td>8900</td></tr>
+                    <tr><td>Цинк</td><td>7.1</td><td>7100</td></tr>
+                    <tr><td>Срібло</td><td>10.5</td><td>10500</td></tr>
+                    <tr><td>Золото</td><td>19.3</td><td>19300</td></tr>
+                    <tr><td>Латунь</td><td>8.5</td><td>8500</td></tr>
+                    <tr><td>Свинець</td><td>11.3</td><td>11300</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО: ПІДКАЗКА -->
+    <div class="modal-overlay" id="hintModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('hintModal')">×</button>
+            <h3 style="color:var(--indigo);">💡 Підказка</h3>
+            <p id="hintText" style="margin-top:10px; font-size:0.98rem;"></p>
+            <div style="margin-top:16px; text-align:right;">
+                <button class="btn btn-primary btn-sm" onclick="closeModal('hintModal')">Зрозуміло</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО: ПОПЕРЕДЖЕННЯ АНТИСПИСУВАННЯ -->
+    <div class="modal-overlay" id="cheatModal">
+        <div class="modal-box" style="border-top: 6px solid var(--danger);">
+            <h3 style="color:var(--danger);">⚠️ Увага! Зафіксовано вихід із вкладки</h3>
+            <p style="margin-top:10px;">Під час виконання інтерактивного уроку заборонено перемикатися на інші вкладки або згортати вікно. Цю подію записано у ваш фінальний звіт для вчителя.</p>
+            <div style="margin-top:16px; text-align:right;">
+                <button class="btn btn-primary btn-sm" onclick="closeModal('cheatModal')">Повернутися до уроку</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           ГЛОБАЛЬНИЙ СТАН УРОКУ
+           ========================================================= */
+        const state = {
+            started: false,
+            finished: false,
+            studentName: '',
+            studentClass: '',
+            startTime: null,
+            totalSeconds: 45 * 60,
+            timerInterval: null,
+            violations: 0,
+            hintsUsed: 0,
+            soundEnabled: true,
+            score: {
+                stage1: [0, 0, 0],           // 3 x 0.5 = 1.5
+                stage2: [0, 0],              // 2 x 1.0 = 2.0
+                stage3: [0, 0, 0, 0],        // 4 x 1.5 = 6.0
+                stage4: [0, 0, 0, 0, 0]      // 5 x 0.5 = 2.5
+            },
+            attempts3: [0, 0, 0, 0],
+            solved3: [false, false, false, false],
+            hintsGiven2: [false, false],
+            taskLogs: []
+        };
+
+        /* =========================================================
+           WEB AUDIO API ДЛЯ ЗВУКОВИХ ЕФЕКТІВ
+           ========================================================= */
+        let audioCtx = null;
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                if (type === 'ok') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                }
+            } catch (e) {}
+        }
+
+        document.getElementById('soundToggle').addEventListener('click', () => {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundToggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+        });
+
+        /* =========================================================
+           СИСТЕМА АНТИСПИСУВАННЯ
+           ========================================================= */
+        document.addEventListener('contextmenu', e => {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('copy', e => {
+            if (state.started && !state.finished) e.preventDefault();
+        });
+        document.addEventListener('cut', e => {
+            if (state.started && !state.finished) e.preventDefault();
+        });
+
+        let lastViolationTime = 0;
+        function registerViolation() {
+            if (!state.started || state.finished) return;
+            const now = Date.now();
+            if (now - lastViolationTime < 1500) return; // анти-дубль
+            lastViolationTime = now;
+            state.violations++;
+            document.getElementById('violationBadge').textContent = `⚠️ Порушень: ${state.violations}`;
+            playSound('err');
+            document.getElementById('cheatModal').classList.add('open');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) registerViolation();
+        });
+        window.addEventListener('blur', () => {
+            registerViolation();
+        });
+
+        /* =========================================================
+           ДОПОМІЖНІ ФУНКЦІЇ
+           ========================================================= */
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function randFrom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function parseNum(val) {
+            if (!val) return NaN;
+            return parseFloat(String(val).trim().replace(',', '.'));
+        }
+
+        function openDensityTable() {
+            document.getElementById('densityModal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function toggleAccordion(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        function getTotalScore() {
+            const sum = arr => arr.reduce((a, b) => a + b, 0);
+            return +(sum(state.score.stage1) + sum(state.score.stage2) + sum(state.score.stage3) + sum(state.score.stage4)).toFixed(2);
+        }
+
+        function updateScoreBadge() {
+            document.getElementById('scoreBadge').textContent = `Бали: ${getTotalScore().toFixed(1)} / 12`;
+        }
+
+        /* =========================================================
+           ТАЙМЕР ТА НАВІГАЦІЯ
+           ========================================================= */
+        function startLesson() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            if (!name || !cls) {
+                alert('Будь ласка, введіть Прізвище, Ім’я та Клас перед початком уроку!');
+                return;
+            }
+            state.studentName = name;
+            state.studentClass = cls;
+            state.started = true;
+            state.startTime = new Date();
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appHeader').classList.remove('hidden');
+
+            buildAllTasks();
+            goToStage(1);
+            startTimer();
+        }
+
+        function startTimer() {
+            const badge = document.getElementById('timerBadge');
+            state.timerInterval = setInterval(() => {
+                state.totalSeconds--;
+                if (state.totalSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    finishLesson();
+                    return;
+                }
+                const m = String(Math.floor(state.totalSeconds / 60)).padStart(2, '0');
+                const s = String(state.totalSeconds % 60).padStart(2, '0');
+                badge.textContent = `⏱ ${m}:${s}`;
+                if (state.totalSeconds <= 300) badge.classList.add('urgent');
+            }, 1000);
+        }
+
+        function goToStage(n) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`stage${i}`).classList.toggle('hidden', i !== n);
+                const pill = document.querySelector(`.step-pill[data-step="${i}"]`);
+                if (pill) {
+                    pill.classList.toggle('active', i === n);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           ГЕНЕРАЦІЯ ЗАВДАНЬ (РАНДОМІЗОВАНИЙ ПУЛ)
+           ========================================================= */
+        let stage1Data = [];
+        let stage2Data = [];
+        let stage3Data = [];
+        let stage4Data = [];
+
+        function buildAllTasks() {
+            buildStage1();
+            buildStage2();
+            buildStage3();
+            buildStage4();
+        }
+
+        /* --- ЕТАП 1: Міні-вправа --- */
+        function buildStage1() {
+            stage1Data = [
+                {
+                    q: '1. За якою формулою обчислюють густину сплаву двох металів?',
+                    options: shuffle([
+                        { t: 'ρ = (m₁ + m₂) / (V₁ + V₂)', ok: true },
+                        { t: 'ρ = (m₁ + m₂) · (V₁ + V₂)', ok: false },
+                        { t: 'ρ = (V₁ + V₂) / (m₁ + m₂)', ok: false }
+                    ])
+                },
+                {
+                    q: '2. Як знайти об’єм порожнини всередині металевої деталі?',
+                    options: shuffle([
+                        { t: 'V_пор = V_заг − V_т', ok: true },
+                        { t: 'V_пор = V_заг + V_т', ok: false },
+                        { t: 'V_пор = m / V_заг', ok: false }
+                    ])
+                },
+                {
+                    q: '3. Якщо тіло має порожнину, то його середня густина порівняно з густиною речовини:',
+                    options: shuffle([
+                        { t: 'менша за табличну', ok: true },
+                        { t: 'більша за табличну', ok: false },
+                        { t: 'завжди дорівнює табличній', ok: false }
+                    ])
+                }
+            ];
+
+            const container = document.getElementById('stage1QuizContainer');
+            container.innerHTML = stage1Data.map((item, idx) => `
+                <div class="task-card" id="s1_card_${idx}">
+                    <strong>${item.q}</strong>
+                    <div class="options-grid">
+                        ${item.options.map((opt, oIdx) => `
+                            <button class="option-btn" onclick="answerStage1(${idx}, ${oIdx}, ${opt.ok}, this)">${opt.t}</button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="s1_fb_${idx}"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerStage1(qIdx, oIdx, isOk, btn) {
+            const card = document.getElementById(`s1_card_${qIdx}`);
+            if (card.dataset.answered) return;
+            card.dataset.answered = '1';
+            const fb = document.getElementById(`s1_fb_${qIdx}`);
+            card.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            if (isOk) {
+                btn.classList.add('correct');
+                card.classList.add('correct');
+                fb.textContent = '✅ Правильно! +0.5 бала';
+                fb.className = 'feedback show ok';
+                state.score.stage1[qIdx] = 0.5;
+                playSound('ok');
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('wrong');
+                fb.textContent = '❌ Неправильно. Запам’ятайте правильну формулу з конспекту вище.';
+                fb.className = 'feedback show err';
+                playSound('err');
+            }
+            updateScoreBadge();
+        }
+
+        /* --- ЕТАП 2: Тренажер (2 покрокові задачі) --- */
+        function buildStage2() {
+            const mCu = randFrom([178, 267, 356]); // г, ділиться на 8.9 -> 20, 30, 40 см³
+            const mZn = randFrom([142, 213, 284]); // г, ділиться на 7.1 -> 20, 30, 40 см³
+            const vCu = mCu / 8.9;
+            const vZn = mZn / 7.1;
+
+            const mAl = randFrom([270, 540, 810]); // г, ділиться на 2.7 -> 100, 200, 300 см³
+            const vSolid = mAl / 2.7;
+            const vOuter = vSolid + randFrom([50, 80, 120]);
+
+            stage2Data = [
+                {
+                    title: 'Тренажер 1. Сплав (латунь)',
+                    text: `Сплавили ${mCu} г міді (ρ₁ = 8.9 г/см³) та ${mZn} г цинку (ρ₂ = 7.1 г/см³). Оберіть правильний крок для знаходження загального об’єму сплаву:`,
+                    hint: 'Щоб знайти об’єм кожного металу, поділіть його масу на густину: V = m / ρ. Потім додайте V₁ та V₂.',
+                    options: shuffle([
+                        { t: `V = ${mCu}/8.9 + ${mZn}/7.1 = ${Math.round(vCu + vZn)} см³`, ok: true },
+                        { t: `V = ${mCu}·8.9 + ${mZn}·7.1`, ok: false },
+                        { t: `V = (${mCu} + ${mZn}) / (8.9 + 7.1)`, ok: false }
+                    ])
+                },
+                {
+                    title: 'Тренажер 2. Деталь з порожниною',
+                    text: `Алюмінієва деталь (ρ = 2.7 г/см³) має масу ${mAl} г і зовнішній об’єм ${vOuter} см³. Яка формула правильно знайде об’єм порожнини?`,
+                    hint: 'Спочатку знайдіть об’єм чистого алюмінію V_т = m / ρ. Потім від зовнішнього об’єму відніміть V_т.',
+                    options: shuffle([
+                        { t: `V_пор = ${vOuter} − (${mAl} / 2.7) = ${vOuter - vSolid} см³`, ok: true },
+                        { t: `V_пор = ${vOuter} + (${mAl} / 2.7)`, ok: false },
+                        { t: `V_пор = (${mAl} / 2.7) − ${vOuter}`, ok: false }
+                    ])
+                }
+            ];
+
+            const container = document.getElementById('stage2Container');
+            container.innerHTML = stage2Data.map((item, idx) => `
+                <div class="task-card" id="s2_card_${idx}">
+                    <div class="task-header">
+                        <strong>${item.title}</strong>
+                        <button class="btn btn-warning btn-sm" onclick="showHint(${idx})">💡 Підказка</button>
+                    </div>
+                    <p>${item.text}</p>
+                    <div class="options-grid">
+                        ${item.options.map((opt, oIdx) => `
+                            <button class="option-btn" onclick="answerStage2(${idx}, ${oIdx}, ${opt.ok}, this)">${opt.t}</button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="s2_fb_${idx}"></div>
+                </div>
+            `).join('');
+        }
+
+        function showHint(idx) {
+            if (!state.hintsGiven2[idx]) {
+                state.hintsGiven2[idx] = true;
+                state.hintsUsed++;
+            }
+            document.getElementById('hintText').textContent = stage2Data[idx].hint;
+            document.getElementById('hintModal').classList.add('open');
+        }
+
+        function answerStage2(qIdx, oIdx, isOk, btn) {
+            const card = document.getElementById(`s2_card_${qIdx}`);
+            if (card.dataset.answered) return;
+            card.dataset.answered = '1';
+            const fb = document.getElementById(`s2_fb_${qIdx}`);
+            card.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            if (isOk) {
+                btn.classList.add('correct');
+                card.classList.add('correct');
+                fb.textContent = '✅ Відмінно! Алгоритм засвоєно. +1.0 бал';
+                fb.className = 'feedback show ok';
+                state.score.stage2[qIdx] = 1;
+                playSound('ok');
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('wrong');
+                fb.textContent = '❌ Помилка. Перегляньте підказку, щоб закріпити алгоритм.';
+                fb.className = 'feedback show err';
+                playSound('err');
+            }
+            updateScoreBadge();
+        }
+
+        /* --- ЕТАП 3: САМОСТІЙНА РОБОТА (4 ЗАДАЧІ) --- */
+        function buildStage3() {
+            // Задача 1: Сплав двох металів (середній рівень)
+            const m1 = randFrom([178, 356]); // мідь 8.9 -> 20, 40 см³
+            const m2 = randFrom([142, 213]); // цинк 7.1 -> 20, 30 см³
+            const v1 = m1 / 8.9, v2 = m2 / 7.1;
+            const ans1 = +((m1 + m2) / (v1 + v2)).toFixed(2);
+
+            // Задача 2: Чи є порожнина? (середній рівень)
+            const mFe = randFrom([780, 1560]); // залізо 7.8 -> 100, 200 см³
+            const vSol = mFe / 7.8;
+            const vCav = randFrom([40, 60, 100]);
+            const vOut = vSol + vCav;
+            const ans2 = vCav;
+
+            // Задача 3: Суміш двох рідин (достатній рівень)
+            const vW = randFrom([200, 300, 400]); // вода 1.0 г/см³
+            const vS = randFrom([200, 300, 500]); // спирт 0.8 г/см³
+            const ans3 = +((vW * 1.0 + vS * 0.8) / (vW + vS)).toFixed(2);
+
+            // Задача 4: Маса кулі/куба з порожниною (достатній рівень)
+            const vTot = randFrom([500, 600, 800]);
+            const vHole = randFrom([100, 150, 200]);
+            const ans4 = +(((vTot - vHole) * 2.7) / 1000).toFixed(2); // в кг
+
+            stage3Data = [
+                {
+                    id: 0,
+                    level: 'Середній рівень',
+                    title: 'Задача 1. Густина сплаву',
+                    text: `Для виготовлення латуні сплавили <strong>${m1} г міді</strong> та <strong>${m2} г цинку</strong>. Обчисліть середню густину сплаву (у <strong>г/см³</strong>).`,
+                    unit: 'г/см³',
+                    expected: ans1,
+                    hasChoice: false,
+                    svg: `<svg width="120" height="75" viewBox="0 0 120 75">
+                        <rect x="10" y="25" width="38" height="38" rx="4" fill="#ea580c" opacity="0.85"/>
+                        <text x="29" y="49" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">Cu</text>
+                        <text x="60" y="49" font-size="18" fill="#334155" text-anchor="middle" font-weight="bold">+</text>
+                        <rect x="72" y="25" width="38" height="38" rx="4" fill="#64748b" opacity="0.85"/>
+                        <text x="91" y="49" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">Zn</text>
+                    </svg>`,
+                    solution: `1) V₁ = ${m1} / 8.9 = ${v1} см³.<br>2) V₂ = ${m2} / 7.1 = ${v2} см³.<br>3) ρ = (${m1} + ${m2}) / (${v1} + ${v2}) = <strong>${ans1} г/см³</strong>.`
+                },
+                {
+                    id: 1,
+                    level: 'Середній рівень',
+                    title: 'Задача 2. Перевірка на порожнину',
+                    text: `Залізна деталь має масу <strong>${mFe} г</strong> та зовнішній об’єм <strong>${vOut} см³</strong>. Визначте, чи є всередині порожнина, та введіть її об’єм (у <strong>см³</strong>).`,
+                    unit: 'см³',
+                    expected: ans2,
+                    hasChoice: true,
+                    svg: `<svg width="120" height="75" viewBox="0 0 120 75">
+                        <rect x="25" y="10" width="70" height="55" rx="6" fill="#475569"/>
+                        <rect x="44" y="24" width="32" height="27" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                        <text x="60" y="41" font-size="9" fill="#475569" text-anchor="middle">V_пор?</text>
+                    </svg>`,
+                    solution: `1) Об’єм суцільного заліза: V_т = ${mFe} / 7.8 = ${vSol} см³.<br>2) Оскільки ${vSol} < ${vOut}, <strong>є порожнина</strong>.<br>3) V_пор = ${vOut} − ${vSol} = <strong>${ans2} см³</strong>.`
+                },
+                {
+                    id: 2,
+                    level: 'Достатній рівень',
+                    title: 'Задача 3. Суміш рідин',
+                    text: `Змішали <strong>${vW} см³ води</strong> та <strong>${vS} см³ спирту</strong>. Обчисліть густину отриманої суміші (у <strong>г/см³</strong>).`,
+                    unit: 'г/см³',
+                    expected: ans3,
+                    hasChoice: false,
+                    svg: `<svg width="120" height="75" viewBox="0 0 120 75">
+                        <path d="M35 12h50l-6 52H41L35 12z" fill="#e0f2fe" stroke="#2563eb" stroke-width="2.5"/>
+                        <path d="M38 36h44l-3 28H41l-3-28z" fill="#3b82f6" opacity="0.65"/>
+                        <path d="M36 22h48l-2 14H38l-2-14z" fill="#93c5fd" opacity="0.65"/>
+                    </svg>`,
+                    solution: `1) m₁ = ${vW} · 1.0 = ${vW} г.<br>2) m₂ = ${vS} · 0.8 = ${vS * 0.8} г.<br>3) ρ = (${vW} + ${vS * 0.8}) / (${vW} + ${vS}) = <strong>${ans3} г/см³</strong>.`
+                },
+                {
+                    id: 3,
+                    level: 'Достатній рівень',
+                    title: 'Задача 4. Маса кулі з порожниною',
+                    text: `Алюмінієва куля зовнішнім об’ємом <strong>${vTot} см³</strong> має порожнину об’ємом <strong>${vHole} см³</strong>. Знайдіть масу кулі (у <strong>кілограмах, кг</strong>).`,
+                    unit: 'кг',
+                    expected: ans4,
+                    hasChoice: false,
+                    svg: `<svg width="120" height="75" viewBox="0 0 120 75">
+                        <circle cx="60" cy="38" r="28" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <circle cx="60" cy="38" r="11" fill="#f8fafc" stroke="#475569" stroke-dasharray="3 2"/>
+                    </svg>`,
+                    solution: `1) Об’єм алюмінію: V_т = ${vTot} − ${vHole} = ${vTot - vHole} см³.<br>2) m = ${vTot - vHole} · 2.7 = ${(vTot - vHole) * 2.7} г = <strong>${ans4} кг</strong>.`
+                }
+            ];
+
+            const container = document.getElementById('stage3Container');
+            container.innerHTML = stage3Data.map(t => `
+                <div class="task-card" id="s3_card_${t.id}">
+                    <div class="task-header">
+                        <strong>${t.title}</strong>
+                        <span class="task-tag">${t.level} • 1.5 бала</span>
+                    </div>
+                    <div class="task-layout">
+                        <div>
+                            <p>${t.text}</p>
+                            ${t.hasChoice ? `
+                                <div style="margin-top:8px; display:flex; gap:14px; flex-wrap:wrap; font-size:0.92rem;">
+                                    <label><input type="radio" name="cav_choice" value="solid"> Суцільна</label>
+                                    <label><input type="radio" name="cav_choice" value="cavity"> Є порожнина</label>
+                                </div>
+                            ` : ''}
+                            <div class="input-row">
+                                <input type="text" class="num-input" id="s3_inp_${t.id}" placeholder="Відповідь (${t.unit})">
+                                <span><strong>${t.unit}</strong></span>
+                                <button class="btn btn-primary btn-sm" id="s3_btn_${t.id}" onclick="checkStage3(${t.id})">Перевірити</button>
+                                <button class="btn btn-outline btn-sm hidden" id="s3_solbtn_${t.id}" onclick="toggleSolution(${t.id})">Покроковий розв’язок</button>
+                            </div>
+                        </div>
+                        <div class="svg-wrap">${t.svg}</div>
+                    </div>
+                    <div class="feedback" id="s3_fb_${t.id}"></div>
+                    <div class="solution-box" id="s3_sol_${t.id}">${t.solution}</div>
+                </div>
+            `).join('');
+        }
+
+        function checkStage3(idx) {
+            if (state.solved3[idx] || state.attempts3[idx] >= 2) return;
+            const task = stage3Data[idx];
+            const val = parseNum(document.getElementById(`s3_inp_${idx}`).value);
+            const fb = document.getElementById(`s3_fb_${idx}`);
+            const card = document.getElementById(`s3_card_${idx}`);
+
+            if (isNaN(val)) {
+                fb.textContent = '⚠️ Введіть числове значення.';
+                fb.className = 'feedback show info';
+                return;
+            }
+
+            let choiceOk = true;
+            if (task.hasChoice) {
+                const picked = document.querySelector('input[name="cav_choice"]:checked');
+                if (!picked) {
+                    fb.textContent = '⚠️ Оберіть: «Суцільна» або «Є порожнина».';
+                    fb.className = 'feedback show info';
+                    return;
+                }
+                choiceOk = (picked.value === 'cavity');
+            }
+
+            state.attempts3[idx]++;
+            const isClose = Math.abs(val - task.expected) <= 0.05;
+
+            if (isClose && choiceOk) {
+                state.solved3[idx] = true;
+                state.score.stage3[idx] = 1.5;
+                card.classList.add('correct');
+                fb.textContent = '✅ Правильно! +1.5 бала';
+                fb.className = 'feedback show ok';
+                document.getElementById(`s3_btn_${idx}`).disabled = true;
+                document.getElementById(`s3_inp_${idx}`).disabled = true;
+                document.getElementById(`s3_solbtn_${idx}`).classList.remove('hidden');
+                playSound('ok');
+            } else {
+                playSound('err');
+                if (state.attempts3[idx] >= 2) {
+                    card.classList.add('wrong');
+                    fb.textContent = `❌ Вичерпано 2 спроби. Правильна відповідь: ${task.expected} ${task.unit}.`;
+                    fb.className = 'feedback show err';
+                    document.getElementById(`s3_btn_${idx}`).disabled = true;
+                    document.getElementById(`s3_inp_${idx}`).disabled = true;
+                    document.getElementById(`s3_solbtn_${idx}`).classList.remove('hidden');
+                } else {
+                    fb.textContent = `❌ Неточно. Залишилась 1 спроба! Перевірте одиниці вимірювання (${task.unit}).`;
+                    fb.className = 'feedback show err';
+                }
+            }
+            updateScoreBadge();
+        }
+
+        function toggleSolution(idx) {
+            document.getElementById(`s3_sol_${idx}`).classList.toggle('show');
+        }
+
+        /* --- ЕТАП 4: ПІДСУМКОВИЙ БЛІЦ-ТЕСТ (5 x 0.5 = 2.5 бала) --- */
+        function buildStage4() {
+            stage4Data = [
+                {
+                    q: '1. Переведіть густину 2.7 г/см³ у кг/м³:',
+                    options: shuffle([
+                        { t: '2700 кг/м³', ok: true },
+                        { t: '270 кг/м³', ok: false },
+                        { t: '0.0027 кг/м³', ok: false }
+                    ])
+                },
+                {
+                    q: '2. Змішали рівні об’єми рідин з густинами 800 кг/м³ і 1000 кг/м³. Яка густина суміші?',
+                    options: shuffle([
+                        { t: '900 кг/м³', ok: true },
+                        { t: '1800 кг/м³', ok: false },
+                        { t: '850 кг/м³', ok: false }
+                    ])
+                },
+                {
+                    q: '3. Два куби однакового зовнішнього об’єму мають однакову масу, але один із заліза, а інший з алюмінію. В якому є порожнина?',
+                    options: shuffle([
+                        { t: 'У залізному кубі', ok: true },
+                        { t: 'В алюмінієвому кубі', ok: false },
+                        { t: 'Порожнини немає в жодному', ok: false }
+                    ])
+                },
+                {
+                    q: '4. Чому дорівнює 1500 кг/м³ у г/см³?',
+                    options: shuffle([
+                        { t: '1.5 г/см³', ok: true },
+                        { t: '15 г/см³', ok: false },
+                        { t: '0.15 г/см³', ok: false }
+                    ])
+                },
+                {
+                    q: '5. Густина суміші двох речовин (ρ₁ < ρ₂) завжди знаходиться:',
+                    options: shuffle([
+                        { t: 'між ρ₁ і ρ₂', ok: true },
+                        { t: 'більше за ρ₂', ok: false },
+                        { t: 'менше за ρ₁', ok: false }
+                    ])
+                }
+            ];
+
+            const container = document.getElementById('stage4Container');
+            container.innerHTML = stage4Data.map((item, idx) => `
+                <div class="task-card" id="s4_card_${idx}">
+                    <strong>${item.q}</strong>
+                    <div class="options-grid">
+                        ${item.options.map((opt, oIdx) => `
+                            <button class="option-btn" onclick="answerStage4(${idx}, ${oIdx}, ${opt.ok}, this)">${opt.t}</button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="s4_fb_${idx}"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerStage4(qIdx, oIdx, isOk, btn) {
+            const card = document.getElementById(`s4_card_${qIdx}`);
+            if (card.dataset.answered) return;
+            card.dataset.answered = '1';
+            const fb = document.getElementById(`s4_fb_${qIdx}`);
+            card.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            if (isOk) {
+                btn.classList.add('correct');
+                card.classList.add('correct');
+                fb.textContent = '✅ Правильно! +0.5 бала';
+                fb.className = 'feedback show ok';
+                state.score.stage4[qIdx] = 0.5;
+                playSound('ok');
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('wrong');
+                fb.textContent = '❌ Неправильно.';
+                fb.className = 'feedback show err';
+                playSound('err');
+            }
+            updateScoreBadge();
+        }
+
+        /* =========================================================
+           ЗАВЕРШЕННЯ УРОКУ ТА ФІНАЛЬНИЙ ЗВІТ
+           ========================================================= */
+        function finishLesson() {
+            state.finished = true;
+            clearInterval(state.timerInterval);
+
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`stage${i}`).classList.add('hidden');
+            }
+            document.getElementById('reportScreen').classList.remove('hidden');
+
+            const raw = getTotalScore();
+            const grade = Math.max(1, Math.round(raw));
+            const elapsedSec = Math.max(1, (45 * 60) - state.totalSeconds);
+            const elM = Math.floor(elapsedSec / 60);
+            const elS = elapsedSec % 60;
+            const dateStr = new Date().toLocaleString('uk-UA');
+
+            document.getElementById('finalGrade').textContent = grade;
+            document.getElementById('finalRawPoints').textContent = `Точний результат: ${raw.toFixed(1)} з 12.0 балів`;
+
+            document.getElementById('reportStats').innerHTML = `
+                <div class="stat-box"><div class="label">Учень</div><div class="val" style="font-size:1rem;">${state.studentName} (${state.studentClass})</div></div>
+                <div class="stat-box"><div class="label">Витрачений час</div><div class="val">${elM} хв ${elS} с</div></div>
+                <div class="stat-box"><div class="label">Підказок використано</div><div class="val">${state.hintsUsed}</div></div>
+                <div class="stat-box"><div class="label">Спроб покинути вкладку</div><div class="val" style="color:${state.violations > 0 ? 'var(--danger)' : 'var(--success)'};">${state.violations}</div></div>
+                <div class="stat-box"><div class="label">Дата проходження</div><div class="val" style="font-size:0.9rem;">${dateStr}</div></div>
+            `;
+
+            const s1 = state.score.stage1.reduce((a,b)=>a+b,0);
+            const s2 = state.score.stage2.reduce((a,b)=>a+b,0);
+            const s3 = state.score.stage3.reduce((a,b)=>a+b,0);
+            const s4 = state.score.stage4.reduce((a,b)=>a+b,0);
+
+            document.getElementById('reportBreakdown').innerHTML = `
+                <p><strong>Етап 1 (Міні-вправа формул):</strong> ${s1.toFixed(1)} / 1.5 б</p>
+                <p><strong>Етап 2 (Тренажер):</strong> ${s2.toFixed(1)} / 2.0 б</p>
+                <p><strong>Етап 3 (Самостійні задачі):</strong> ${s3.toFixed(1)} / 6.0 б</p>
+                <p><strong>Етап 4 (Бліц-тест):</strong> ${s4.toFixed(1)} / 2.5 б</p>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyTeacherReport() {
+            const raw = getTotalScore();
+            const grade = Math.max(1, Math.round(raw));
+            const elapsedSec = Math.max(1, (45 * 60) - state.totalSeconds);
+            const text =
+`Звіт з фізики (7 клас — Густина)
+Учень: ${state.studentName} (${state.studentClass})
+Оцінка: ${grade} / 12 (${raw.toFixed(1)} б)
+Час: ${Math.floor(elapsedSec/60)} хв ${elapsedSec%60} с
+Підказок: ${state.hintsUsed} | Порушень вкладки: ${state.violations}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            document.getElementById('copyFeedback').textContent = '✅ Звіт скопійовано! Тепер вставте його у Viber / Telegram / Classroom.';
+        }
+    </script>
+</body>
+</html>
